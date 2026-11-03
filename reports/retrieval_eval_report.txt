@@ -1,0 +1,50 @@
+PHASE 6 — RETRIEVAL AGENT: EVALUATION
+============================================================
+
+--- Resolution-template retrieval (20 gold queries) ---
+MRR: 0.1728
+Recall@1: 0.1000 (2/20)
+Recall@3: 0.1500 (3/20)
+Recall@5: 0.2000 (4/20)
+Recall@10: 0.5000 (10/20)
+Distance of correct hit — min: 0.2713, median: 0.3260, max: 0.4008
+Top-1 distance on MISSES — min: 0.2480, max: 0.3594 (n=10)
+
+A threshold between the max correct-hit distance and the min wrong-top-1 distance (if they don't overlap) would separate genuine matches from noise on this sample. Overlapping ranges mean no single cutoff works cleanly and either the threshold needs a bigger sample to locate, or agentic retry logic should lean on more than distance alone.
+
+--- FAQ retrieval (starter set — expand this) (5 gold queries) ---
+MRR: 1.0000
+Recall@1: 1.0000 (5/5)
+Recall@3: 1.0000 (5/5)
+Recall@5: 1.0000 (5/5)
+Recall@10: 1.0000 (5/5)
+Distance of correct hit — min: 0.2028, median: 0.2392, max: 0.2579
+
+--- Resolution-template gold set: full agent (20 gold queries) ---
+MRR (returned docs only): 0.0725
+Recall@1: 0.0500 (1/20)
+Recall@3: 0.0500 (1/20)
+Confidence high: 18/20
+Rescued by retry (low on attempt 1, high after): 0
+Correct doc anywhere in returned docs: 3/20
+
+--- FAQ gold set: full agent (5 gold queries) ---
+MRR (returned docs only): 1.0000
+Recall@1: 1.0000 (5/5)
+Recall@3: 1.0000 (5/5)
+Confidence high: 5/5
+Rescued by retry (low on attempt 1, high after): 0
+Correct doc anywhere in returned docs: 5/5
+
+--- Off-topic negatives: full agent (10 queries) ---
+  low  attempts=2 top dist=0.4051 | best pizza topping for a birthday party
+  low  attempts=2 top dist=0.4164 | what's the weather in Berlin tomorrow
+  low  attempts=2 top dist=0.4302 | how do I learn to play the guitar
+  low  attempts=2 top dist=0.4097 | who won the football match last night
+  low  attempts=2 top dist=0.4371 | recommend a good sci-fi movie
+  low  attempts=2 top dist=0.4304 | how far is the moon from earth
+  low  attempts=2 top dist=0.4367 | what is the capital of Australia
+  low  attempts=2 top dist=0.4124 | tips for growing tomatoes at home
+  low  attempts=2 top dist=0.4388 | how do I fix a leaking kitchen tap
+  low  attempts=2 top dist=0.3839 | translate good morning into French
+False-high rate: 0/10

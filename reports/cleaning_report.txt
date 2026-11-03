@@ -1,0 +1,48 @@
+PHASE 3 — END-TO-END DATA CLEANING PIPELINE
+============================================================
+Loaded support_tickets: (10000, 15)
+Loaded faq_knowledge_base: (150, 4)
+
+=== STEP 1: Light Text Cleaning ===
+Rows with whitespace/HTML changes: 7796/10000 (78.0%)
+Rows with order-ID references normalized to #ORDER_ID: 7796/10000 (78.0%)
+
+=== STEP 2: Deduplicate Exact Duplicate Rows ===
+Rows before: 10000, after: 10000, removed: 0
+(Phase 1 profiling found 0 duplicate ticket_id and 0 full-row duplicates — this step is expected to be a no-op, confirmed rather than assumed.)
+
+=== STEP 3: Normalize Categorical Labels ===
+ticket_category: already clean, 7 unique values, no changes needed
+priority: already clean, 3 unique values, no changes needed
+sentiment: already clean, 5 unique values, no changes needed
+escalated: already clean, 2 unique values, no changes needed
+auto_resolved: already clean, 2 unique values, no changes needed
+product_segment: already clean, 8 unique values, no changes needed
+
+=== STEP 4: PII Scrub Pass (ticket_text_clean) ===
+Total PII pattern matches redacted: 0
+NOTE: this is a regex-only pass (email/phone/card patterns). It is not a substitute for a full spaCy NER pass — flag this explicitly in your report as a scoped MVP scrub, not a comprehensive PII removal guarantee.
+
+=== STEP 4: PII Scrub Pass (resolution_text) ===
+Total PII pattern matches redacted: 0
+NOTE: this is a regex-only pass (email/phone/card patterns). It is not a substitute for a full spaCy NER pass — flag this explicitly in your report as a scoped MVP scrub, not a comprehensive PII removal guarantee.
+
+=== STEP 5: resolution_text Templating Flag ===
+Exact-duplicate resolution_text flagged: 77.0%
+Near-duplicate resolution_text flagged after lowercasing and removing digits: 99.6%
+Interpretation: resolution_text is highly templated. 77.0% of ticket rows use an exactly repeated resolution message, while 99.6% belong to resolution-text groups that become duplicates after numbers are removed.
+Decision: resolution_text is RETAINED rather than dropped because it is required as the reference text for downstream BLEU/ROUGE evaluation.
+Duplicate/template flags are retained so BLEU/ROUGE can be compared on the full evaluation set and on a non-duplicate subset, allowing the impact of templated resolutions to be assessed.
+
+=== STEP 6: Build Leakage-Safe text_features ===
+Leakage assertion passed — text_features built only from ticket_text_clean, product_name, product_segment.
+Excluded leakage/target columns confirmed absent from features: ['confidence_score', 'escalated', 'resolution_text', 'resolved_date', 'resolution_days', 'auto_resolved', 'customer_satisfaction_score']
+
+=== STEP 7: Stratified Train/Test Split (80/20) ===
+Train: 8000 rows, Test: 2000 rows
+Stratified jointly on ticket_category + escalated, per the process doc (escalation is a real 33.8% base rate within each category, not the originally-assumed ~7% — confirmed in Phase 1/2 review).
+Max proportion difference (train vs test) for ticket_category: 0.001
+Max proportion difference (train vs test) for escalated: 0.000
+
+=== FAQ Cleaning ===
+FAQ rows cleaned: 150

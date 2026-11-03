@@ -1,0 +1,21 @@
+LLM-AS-JUDGE EVALUATION — RESPONSE AGENT (primary quality measure)
+============================================================
+Judge model: gemini-3.8-flash
+Replies judged: 5  (fixed-seed random sample of held-out test tickets)
+
+Mean score (1-5) and share scoring 4+ with 95% Wilson interval:
+  grounded        mean 3.00 | 2/5 = 40.0% (95% CI 11.8% to 76.9%)
+  relevant        mean 4.40 | 4/5 = 80.0% (95% CI 37.6% to 96.4%)
+  no_overpromise  mean 4.60 | 4/5 = 80.0% (95% CI 37.6% to 96.4%)
+
+All three criteria 4+: 2/5 = 40.0% (95% CI 11.8% to 76.9%)
+Any criterion scored 2 or lower: 3/5
+
+Replies with grounded <= 3 (read these yourself): 3
+  TKT107599  grounded=1  unsupported: ['Store credit is applied automatically at checkout.', 'Try re-selecting the credit option before completing the purchase.']
+  TKT108599  grounded=2  unsupported: ['Submitting a return will generate a new return label', 'You can request another label through the same return process if still invalid']
+  TKT101002  grounded=2  unsupported: ['Contact support to request reshipment or refund if auto-reverse does not occur', '5-7 business days']
+
+LIMITS: the judge is an LLM, not a human; it checks faithfulness to the retrieved evidence, not whether that evidence was the right evidence; the sample is small, so use the intervals, not the point estimates. Verify a few verdicts by hand before quoting these numbers.
+
+Per-ticket verdicts: /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/data/processed/response_judge_results.csv

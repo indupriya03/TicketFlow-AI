@@ -74,7 +74,8 @@ LOG_COLUMNS = [
     "human_action", "final_sent_text",
     "human_verified_category", "human_verified_priority",
 ]
-
+from dotenv import load_dotenv
+load_dotenv()
 API_URL = os.environ.get("TICKETFLOW_API_URL", "http://127.0.0.1:8000")
 API_DOWN_MSG = (f"Cannot reach the API at {API_URL}. "
                 "Start it with: uvicorn src.api.main:app --port 8000")
@@ -584,7 +585,7 @@ st.set_page_config(page_title="TicketFlow-AI", page_icon="🎫", layout="wide")
 
 st.markdown("""
 <style>
-.block-container {max-width: 1500px; padding-top: 1rem;}
+.block-container {max-width: 1500px; padding-top: 4rem;}
 .hero {padding: .7rem 1.2rem; border-radius: 12px; margin-bottom: .8rem; color: #fff;
        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);}
 .hero h1 {margin: 0; font-size: 1.35rem; color: #fff; padding: 0;}

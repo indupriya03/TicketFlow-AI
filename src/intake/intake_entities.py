@@ -38,7 +38,8 @@ SPOT_CHECK_PATH = OUTPUT_DIR/"entity_spot_check.txt"
 ORDER_ID_RE = re.compile(r"(?<![A-Za-z0-9])#?(ORD\d+)", re.IGNORECASE)
 MONEY_RE = re.compile(
     r"[\$₹€£]\s?\d+(?:,\d{3})*(?:\.\d{1,2})?"
-    r"|\d+(?:,\d{3})*(?:\.\d{1,2})?\s?[\$₹€£]"
+    r"|\d+(?:,\d{3})*(?:\.\d{1,2})?\s?(?:[\$₹€£]|\b(?:euros?|eur|dollars?|usd|rupees?|inr)\b)",
+    re.IGNORECASE,
 )
 DAYS_ELAPSED_RE = re.compile(
     r'(\d+)\s*days?\s*(?:ago|passed)|been\s+(\d+)\s*days?|over a week ago',

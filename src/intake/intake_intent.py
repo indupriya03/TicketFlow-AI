@@ -52,7 +52,7 @@ SPOT_CHECK_PATH = Root_DIR/"reports/intent_spot_check.txt"
 # Set the GROQ_MODEL env var to switch: 20b = cheap iteration only, 120b = the run that counts.
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 
-SAMPLE_SIZE = 200  # matches the process doc's evaluation method (~200 tickets, manual review)
+SAMPLE_SIZE = 200  
 
 INTENT_LABELS = [
     "request_refund",
@@ -104,7 +104,8 @@ wants DONE (not just the general topic). Note the distinctions between similar l
   what its status is, with no problem stated) vs. report_delivery_issue (customer
   says delivery has gone wrong: overdue or "hasn't arrived in N days", stuck in
   transit, marked delivered but not received, lost package). If the ticket
-  complains that something is late or missing, use report_delivery_issue.  A general how-to question with no specific order ("How do I track my order?")
+  complains that something is late or missing, use report_delivery_issue.  
+  A general how-to question with no specific order ("How do I track my order?")
   is NOT a status check; use request_information.
 """
 
@@ -157,7 +158,6 @@ _structured_llm = None
 def get_structured_llm():
     global _structured_llm
     if _structured_llm is None:
-        from langchain.chat_models import init_chat_model
         llm = init_chat_model(GROQ_MODEL, model_provider="groq", temperature=0)
         _structured_llm = llm.with_structured_output(IntentResult)
     return _structured_llm

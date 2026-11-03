@@ -1,0 +1,47 @@
+PHASE 5 — CLASSIFICATION AGENT: CATEGORY (train)
+============================================================
+Loaded train: /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/data/processed/support_tickets_train.csv ((8001, 19))
+Loaded test: /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/data/processed/support_tickets_test.csv ((1999, 19))
+
+Category distribution (train):
+ticket_category
+Refund & Return             1640
+Delivery Issue              1560
+Product Issue               1559
+Payment Issue               1179
+Account & Login              826
+Seller & Product Listing     664
+App & Website Issue          573
+Name: count, dtype: int64
+
+Embedding with frozen all-MiniLM-L6-v2 (this may take a minute)...
+Train: 8001 | Test: 1999
+
+Macro F1: 0.9949
+
+Classification report:
+                          precision    recall  f1-score   support
+
+         Account & Login       1.00      1.00      1.00       204
+     App & Website Issue       1.00      1.00      1.00       144
+          Delivery Issue       0.99      1.00      0.99       390
+           Payment Issue       1.00      1.00      1.00       295
+           Product Issue       1.00      0.98      0.99       389
+         Refund & Return       1.00      0.99      1.00       411
+Seller & Product Listing       0.97      1.00      0.98       166
+
+                accuracy                           0.99      1999
+               macro avg       0.99      1.00      0.99      1999
+            weighted avg       1.00      0.99      1.00      1999
+
+
+Confusion matrix (rows=true, cols=pred, labels=['Account & Login', 'App & Website Issue', 'Delivery Issue', 'Payment Issue', 'Product Issue', 'Refund & Return', 'Seller & Product Listing']):
+[[204   0   0   0   0   0   0]
+ [  0 144   0   0   0   0   0]
+ [  0   0 390   0   0   0   0]
+ [  0   0   0 295   0   0   0]
+ [  0   0   2   0 383   0   4]
+ [  0   0   2   0   0 407   2]
+ [  0   0   0   0   0   0 166]]
+
+Saved model to /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/models/category_classifier.joblib

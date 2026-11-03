@@ -1,0 +1,33 @@
+PHASE 7 — RESPONSE AGENT: EVALUATION (BLEU/ROUGE + Human Eval)
+============================================================
+
+--- BLEU/ROUGE eval (held-out test tickets) ---
+100 sampled, 100 already done, 0 to run.
+
+Full set (n=100)
+  Mean BLEU:       0.0026
+  Mean ROUGE-1 F1: 0.0598
+  Mean ROUGE-L F1: 0.0512
+
+Excluding exact-duplicate resolution_text (n=33)
+  Mean BLEU:       0.0022
+  Mean ROUGE-1 F1: 0.0462
+  Mean ROUGE-L F1: 0.0400
+
+Excluding near-duplicate resolution_text (tiny subset, read with care): no tickets.
+
+By response_mode:
+                 bleu  rouge1_f1  rougeL_f1
+response_mode                              
+grounded       0.0026   0.059782   0.051247
+
+CAVEAT: resolution_text is a short internal note, not customer-facing text, so BLEU/ROUGE are weak proxies here. They are secondary to the LLM-judge results.
+
+Per-ticket results: /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/data/processed/response_eval_results.csv
+
+--- Human review approval rate (reviewed/escalated tickets only) ---
+Human review approval rate (n = 22 reviewed/escalated tickets)
+Approved as-is: 9 (40.9%)
+Rejected/corrected: 13 (59.1%)
+
+CAVEAT: these decisions come from the development log (22 reviews, some of them repeated test inputs, all on tickets that had already escalated, reviewed by the developer while exercising the learning loop). This describes the review workflow, not the quality of auto-resolved replies. It is not a random sample of all responses, so it is not overall response quality. See the LLM-judge results for quality.

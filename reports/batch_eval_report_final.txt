@@ -1,0 +1,52 @@
+BATCH EVALUATION — FULL PIPELINE (distinct test-set tickets)
+
+Tickets attempted: 100
+  done               97
+  awaiting_customer  3
+
+Denominator: 97 completed tickets (0 greeting/no-action excluded; awaiting_customer and errors excluded)
+
+escalation_decision:
+  escalate_to_team       59  (60.8%)
+  auto_resolve           38  (39.2%)
+
+Automation rate: 39.2%  (95% CI 30.1% to 49.1%) vs target 50%+
+  -> target missed (whole interval below 50%).
+
+Escalation reasons (a ticket can have several):
+  priority=High                      44
+  response_needs_review              12
+  refund_amount_unstated              3
+
+Automation by category (predicted):
+  Product Issue                n=26   auto_resolved=26.9%
+  Delivery Issue               n=24   auto_resolved=33.3%
+  Refund & Return              n=21   auto_resolved=42.9%
+  Payment Issue                n=14   auto_resolved=42.9%
+  Seller & Product Listing     n=7    auto_resolved=71.4%
+  App & Website Issue          n=4    auto_resolved=50.0%
+  Account & Login              n=1    auto_resolved=100.0%
+
+End-to-end label accuracy (pipeline output vs test-set label):
+  category  100.0%  (n=97)
+  priority  92.8%  (n=97)
+
+Escalation vs the historical `escalated` label (test set):
+  Tickets compared: 97
+  Historical escalated rate (these tickets): 36.1%
+  TicketFlow escalation rate (these tickets): 60.8%
+  Confusion matrix (rows = historical label, columns = TicketFlow):
+                          auto_resolve  escalate_to_team
+    not escalated                   37                25
+    escalated                        1                34
+  Precision: 57.6%  (95% CI 44.9% to 69.4%)
+  Recall:    97.1%  (95% CI 85.5% to 99.5%)
+  F1:        72.3%
+  Chance reference: a random escalator with TicketFlow's rate would score precision near 36.1% and recall near 60.8%.
+  Note: TicketFlow decides from runtime signals (priority, sentiment, complexity, refund amount, review flag) and never sees the historical `escalated` field; differences are measured, not errors by definition.
+
+Latency per ticket (seconds, includes LLM calls):
+  all:          mean 2.7 | median 1.7
+  auto_resolve: mean 2.5 | median 2.2
+
+For the response-quality spot-check, read response_text in data/eval/batch_results.csv.

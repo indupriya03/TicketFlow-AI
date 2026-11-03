@@ -1,30 +1,36 @@
+# Python
 .venv/
+venv/
+env/
 __pycache__/
 *.py[cod]
+*$py.class
+.ipynb_checkpoints/
 
+# Secrets
 .env
 .env.*
+!.env.example
 
+# macOS
 .DS_Store
+__MACOSX/
 
+# Tests
 .pytest_cache/
 .coverage
 htmlcov/
 
+# Data and generated files (rebuilt by the Quickstart)
 *.db
 *.sqlite
-*$py.class
-__MACOSX/
-venv/
-env/
-
-# Generated data
 chroma_db/
+models/
+data/raw/
 data/logs/
 data/eval/
 data/processed/
-data/raw/
 
-!.env.example
-reports/
-models/
+# Backups and files that quote raw tickets
+reports/*.bak.txt
+reports/*_spot_check.txt

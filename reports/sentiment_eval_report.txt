@@ -1,0 +1,132 @@
+PHASE 4 — INTAKE AGENT: SENTIMENT CLASSIFICATION
+============================================================
+Loaded train: (8001, 19), test: (1999, 19)
+
+Loading frozen embedding model: all-MiniLM-L6-v2
+Encoding train text_features...
+Encoding test text_features...
+Embedding shape: train (8001, 384), test (1999, 384)
+
+Training LogisticRegression head on frozen embeddings...
+
+=== Ceiling Check ===
+Test tickets with duplicate text elsewhere: 315/1999
+On duplicated-text tickets only:
+  Accuracy vs each row's own label: 0.3492
+  Accuracy vs group's majority label: 0.2317
+  Gap (likely due to missing context, e.g. repeat-occurrence history): -0.1175
+  NOTE: majority_label is computed from train+test combined, so this ceiling is slightly optimistic (test labels help define their own target). A stricter version would compute majority_label from train data only.
+
+=== Evaluation ===
+Accuracy: 0.4322
+Macro F1: 0.4143
+Weighted F1: 0.4254
+
+Majority-class baseline (always predict most common class): 0.3022
+
+Per-class classification report:
+                   precision    recall  f1-score   support
+
+         Negative       0.59      0.52      0.55       604
+          Neutral       0.44      0.20      0.28       514
+         Positive       0.29      0.59      0.39       149
+Slightly Negative       0.45      0.56      0.50       396
+    Very Negative       0.32      0.40      0.36       336
+
+         accuracy                           0.43      1999
+        macro avg       0.42      0.46      0.41      1999
+     weighted avg       0.45      0.43      0.43      1999
+
+
+=== Operationally Meaningful Metric: Escalation-Trigger Grouping ===
+Grouping: {Negative, Very Negative} = escalation-trigger vs. everything else (Neutral, Positive, Slightly Negative) = non-trigger, per EDA finding.
+LogisticRegression group-level accuracy: 0.9140
+This is the metric that actually matters for the Escalation agent — most 5-class errors (e.g. Negative<->Very Negative) are same-group confusions that don't change the downstream escalation decision.
+
+Confusion matrix (rows=true, cols=predicted):
+Labels order: ['Negative', 'Neutral', 'Positive', 'Slightly Negative', 'Very Negative']
+[[313  16   4  27 244]
+ [ 24 105 142 224  19]
+ [  8  32  88  13   8]
+ [ 18  77  61 223  17]
+ [170  10   9  12 135]]
+
+Very Negative <-> Negative confusion specifically:
+  True Very Negative predicted as Negative: 170
+  True Negative predicted as Very Negative: 244
+
+============================================================
+EXPLORATORY COMPARISON — Ordinal Classifier (mord.LogisticAT)
+NOT the final model. Kept here as evidence for why plain LogisticRegression
+was chosen instead — see the DECISION block below for the full comparison.
+============================================================
+
+Training ordinal classifier (mord.LogisticAT) on frozen embeddings...
+Applying balanced sample_weight (computed once, shared with XGBoost below) to the ordinal model — LogisticAT has no class_weight constructor arg, unlike LogisticRegression, so this must be passed explicitly at fit() to make this a fair comparison against the balanced baseline above.
+
+=== Ordinal Model Evaluation ===
+Accuracy: 0.4462  (vs. LogisticRegression: 0.4322)
+Macro F1: 0.4158  (vs. LogisticRegression: 0.4143)
+
+Ordinal model classification report:
+                   precision    recall  f1-score   support
+
+         Negative       0.57      0.61      0.59       604
+          Neutral       0.46      0.37      0.41       514
+         Positive       0.31      0.44      0.36       149
+Slightly Negative       0.40      0.45      0.43       396
+    Very Negative       0.32      0.27      0.29       336
+
+         accuracy                           0.45      1999
+        macro avg       0.41      0.43      0.42      1999
+     weighted avg       0.45      0.45      0.44      1999
+
+
+Ordinal model confusion matrix (rows=true, cols=predicted):
+Labels order: ['Negative', 'Neutral', 'Positive', 'Slightly Negative', 'Very Negative']
+[[368  11   2  51 172]
+ [ 30 188 104 180  12]
+ [ 12  56  66  10   5]
+ [ 26 148  39 179   4]
+ [210   9   2  24  91]]
+
+============================================================
+EXPLORATORY COMPARISON — XGBoost
+NOT the final model unless it wins on the group-level metric below.
+Rationale for trying it despite Logistic Regression being a natural fit for
+embeddings: tree-based models can capture non-linear feature interactions that
+a linear model can't. Rationale for tempered expectations: the dataset's ceiling
+is set by label noise (see Ceiling Check above), not model capacity — no model
+architecture can out-perform inherently conflicting ground truth.
+============================================================
+
+XGBoost — Accuracy: 0.4652  (vs. LogisticRegression: 0.4322)
+XGBoost — Macro F1: 0.4333  (vs. LogisticRegression: 0.4143)
+XGBoost — Group-level accuracy: 0.9090  (vs. LogisticRegression: 0.9140)
+
+XGBoost classification report:
+                   precision    recall  f1-score   support
+
+         Negative       0.58      0.63      0.61       604
+          Neutral       0.43      0.45      0.44       514
+         Positive       0.38      0.38      0.38       149
+Slightly Negative       0.45      0.40      0.42       396
+    Very Negative       0.34      0.30      0.32       336
+
+         accuracy                           0.47      1999
+        macro avg       0.43      0.43      0.43      1999
+     weighted avg       0.46      0.47      0.46      1999
+
+
+XGBoost does NOT beat LogisticRegression on the group-level metric (0.9090 vs 0.9140) — LogisticRegression remains final.
+
+Off-by-one accuracy (prediction within 1 step of true label): 0.9200
+
+Ordinal model group-level accuracy: 0.9060  (vs. LogisticRegression: 0.9140)
+
+============================================================
+DECISION: Ordinal model REJECTED.
+Raw 5-class macro-F1 was better for ordinal (0.4158 vs 0.4143), but on the metric that actually matters downstream (escalation-trigger grouping), ordinal is WORSE (0.9060 vs 0.9140). Plain LogisticRegression is simpler and better on the metric that matters — chosen as the final model.
+============================================================
+
+Saved FINAL trained classifier (LogisticRegression) to /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/models/sentiment_classifier.joblib

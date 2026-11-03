@@ -1,0 +1,15 @@
+PHASE 6 — RETRIEVAL AGENT: DOCUMENT INDEXING
+============================================================
+Loaded 212 pre-built documents from /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/data/processed/rag_documents.json
+Deleted existing collection 'support_kb' (--reset)
+
+Embedding with RETRIEVAL_DOCUMENT via gemini_embeddings.py, in chunks of 100 (Gemini's documented max batch size)...
+Upserted batch 1 (100 docs)
+Waiting 65s so the per-minute embedding quota resets...
+Upserted batch 2 (100 docs)
+Waiting 65s so the per-minute embedding quota resets...
+Upserted batch 3 (12 docs)
+
+Indexed: collection 'support_kb' now has 212 documents at /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/chroma_db
+
+Sanity check — stored FAQ docs: 150, stored resolution-template docs: 62

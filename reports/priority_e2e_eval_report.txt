@@ -1,0 +1,33 @@
+PRIORITY — END-TO-END EVALUATION (rule + Neutral classifier)
+Test file: support_tickets_test.csv | rows: 1999
+
+Overall accuracy: 0.9705
+Macro F1: 0.9529
+
+Accuracy by component:
+  classifier  n=514    accuracy=0.8852
+  rule        n=1485   accuracy=1.0000
+
+Per-class report:
+              precision    recall  f1-score   support
+
+         Low     0.9698    0.8344    0.8970       308
+      Medium     0.9358    0.9893    0.9618       751
+        High     1.0000    1.0000    1.0000       940
+
+    accuracy                         0.9705      1999
+   macro avg     0.9685    0.9413    0.9529      1999
+weighted avg     0.9712    0.9705    0.9698      1999
+
+Confusion matrix (rows = true, cols = predicted; order Low/Medium/High):
+        Low  Medium  High
+Low     257      51     0
+Medium    8     743     0
+High      0       0   940
+
+Rule check on test set (non-Neutral sentiments):
+  Positive           n=149    expected=Low     exceptions=0
+  Slightly Negative  n=396    expected=Medium  exceptions=0
+  Negative           n=604    expected=High    exceptions=0
+  Very Negative      n=336    expected=High    exceptions=0
+  -> rule holds with zero exceptions on the test set.

@@ -1,0 +1,9 @@
+PHASE 6 — RETRIEVAL AGENT: DOCUMENT PREPROCESSING
+============================================================
+Loaded FAQ: /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/data/processed/faq_knowledge_base_clean.csv ((150, 6))
+Loaded tickets: /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/data/processed/support_tickets_train.csv ((8001, 19))
+FAQ documents: 150
+Resolution-template documents: 62 (deduplicated from 8001 raw tickets)
+Total documents: 212
+
+Saved /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/data/processed/rag_documents.json

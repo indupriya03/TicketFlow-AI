@@ -1,0 +1,63 @@
+PHASE 5 — TRIAGE: PRIORITY (train, Neutral subset only)
+Compares LogisticRegression vs XGBoost on the identical split; only the winner is saved.
+============================================================
+Loaded train: (8001, 19), test: (1999, 19)
+Neutral subset — train: 2218, test: 514
+
+Priority distribution within Neutral (train):
+priority
+Medium    1502
+Low        716
+Name: count, dtype: int64
+
+Embedding with frozen all-MiniLM-L6-v2...
+
+LogisticRegression 5-fold CV macro F1 (train set): mean=0.8853, std=0.0101
+CV fold scores: [0.86639384 0.88578615 0.89607471 0.89102091 0.88718166]
+
+--- LogisticRegression: test set ---
+Macro F1 (Low vs Medium, Neutral subset, test set): 0.8195
+
+Classification report:
+              precision    recall  f1-score   support
+
+         Low       0.70      0.83      0.76       159
+      Medium       0.92      0.84      0.88       355
+
+    accuracy                           0.84       514
+   macro avg       0.81      0.84      0.82       514
+weighted avg       0.85      0.84      0.84       514
+
+
+Confusion matrix (rows=true, cols=pred, labels=['Low', 'Medium']):
+[[132  27]
+ [ 56 299]]
+
+scale_pos_weight = 2.0978 (Medium=1502, Low=716)
+
+XGBoost 5-fold CV macro F1 (train set): mean=0.8869, std=0.0144
+CV fold scores: [0.86822133 0.90957493 0.88099705 0.89590476 0.87969684]
+
+--- XGBoost: test set ---
+Macro F1 (Low vs Medium, Neutral subset, test set): 0.8536
+
+Classification report:
+              precision    recall  f1-score   support
+
+         Low       0.93      0.68      0.79       159
+      Medium       0.87      0.98      0.92       355
+
+    accuracy                           0.89       514
+   macro avg       0.90      0.83      0.85       514
+weighted avg       0.89      0.89      0.88       514
+
+
+Confusion matrix (rows=true, cols=pred, labels=['Low', 'Medium']):
+[[108  51]
+ [  8 347]]
+
+============================================================
+COMPARISON: LogisticRegression=0.8195  vs  XGBoost=0.8536
+Winner: XGBoost (only this model is saved to /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/models/priority_neutral_classifier.joblib)
+
+Saved model to /Users/indupriyachidambararaj/Indu/HCL Guvi/Projects/TicketFlow-AI/models/priority_neutral_classifier.joblib

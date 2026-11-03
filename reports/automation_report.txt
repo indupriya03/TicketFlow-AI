@@ -1,0 +1,22 @@
+AUTOMATION vs. ESCALATION REPORT
+
+Total rows logged:              55
+Excluded demo rows (DEMO-*):    1
+Excluded greetings/trivial:     7
+Real support tickets (denominator): 47
+
+escalation_decision breakdown:
+  escalate_to_team        29  (61.7%)
+  auto_resolve            18  (38.3%)
+
+Automation rate: 38.3% vs target 50%+  -> BELOW TARGET
+Escalation rate: 61.7%
+
+Escalation rate by category (non-auto_resolve share):
+  App & Website Issue          n=1     escalated=100.0%
+  Product Issue                n=3     escalated=100.0%
+  Account & Login              n=5     escalated=80.0%
+  Refund & Return              n=18    escalated=77.8%
+  Payment Issue                n=2     escalated=50.0%
+  Delivery Issue               n=17    escalated=35.3%
+  Seller & Product Listing     n=1     escalated=0.0%

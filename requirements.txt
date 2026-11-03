@@ -17,12 +17,16 @@ statsmodels
 langchain
 langchain-groq
 langchain-chroma
+langgraph
 google-genai
 python-dotenv
 chromadb
 fastapi
 uvicorn
 streamlit
-rouge-score 
+requests
+rouge-score
 nltk
+agno
+jira
 pytest
