@@ -14,10 +14,10 @@
 ## 🎬 Demo
 
 
-
 https://github.com/user-attachments/assets/936b17b2-7266-4c7e-874c-445473943014
 
 
+=======
 
 ---
 
@@ -25,7 +25,7 @@ https://github.com/user-attachments/assets/936b17b2-7266-4c7e-874c-445473943014
 
 | | |
 |---|---|
-| 🤖 **9 Agents, 6 LangGraph Graphs** | Intake, Category, Priority, Team, Triage aggregator, Retrieval, Response, Escalation, Learning — chained by a fixed orchestrator, so no LLM decides which agent runs next |
+| 🤖 **6 Agents, 6 LangGraph Graphs** | Intake, Triage, Retrieval, Response, Escalation, Learning — each its own LangGraph graph, chained by a fixed orchestrator, so no LLM decides which agent runs next. Triage runs Category, Priority and Complexity as parallel nodes, and assigns the Team after Category and Priority |
 | ⚖️ **Hybrid Priority Model** | Four of five sentiment values map to one priority 100% of the time, so they use a plain rule. Only Neutral tickets are ambiguous, and only they go to XGBoost (beat Logistic Regression on Neutral macro F1, 0.854 vs 0.820) |
 | 🛡️ **Guardrails Before Every LLM Call** | PII scrub, prompt-injection pre-check, closed-label output, sensitive-info and unsupported-promise checks on drafts |
 | 🔁 **Human-in-the-Loop** | Reviewers approve or edit drafts and correct Category/Priority; verified labels feed gated retraining (a new model is kept only if its fixed-test metric does not get worse) |

@@ -34,3 +34,5 @@ data/processed/
 # Backups and files that quote raw tickets
 reports/*.bak.txt
 reports/*_spot_check.txt
+
+.vscode/

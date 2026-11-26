@@ -28,8 +28,6 @@ import logging
 import os
 import json
 
-from agno import team
-
 log = logging.getLogger(__name__)
 from dotenv import load_dotenv
 load_dotenv()

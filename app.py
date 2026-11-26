@@ -14,23 +14,19 @@ Talks to the FastAPI backend (src/api/main.py) over HTTP; run the API first:
 
 The pipeline is one blocking call, so the live processing steps are replayed
 with a short delay AFTER it returns; only stages that actually ran are listed.
-Ticket IDs are created once per submission and kept in the message history.
-"""
+Ticket IDs are created by the API (POST /ticket) and read from its response."""
 
 import html
 import json
 import os
 import time
 import traceback
-from unittest import result
-import uuid
 from datetime import datetime
 from pathlib import Path
 import requests
 import pandas as pd
 import streamlit as st
 from src.response.templates import escalated_text, high_priority_text
-
 
 ROOT_DIR = Path(__file__).parent
 PRODUCTS_PATH = ROOT_DIR / "data/processed/support_tickets_clean.csv"
@@ -459,7 +455,7 @@ def interpret(result):
     if not result.get("triage_ran"):
         return ("escalated",
                 "I couldn't classify your request automatically, so I've routed it to a "
-                "human agent who will follow     up.", "Routed to human")
+                "human agent who will follow up.", "Routed to human")
     if result.get("response_ran") and result.get("escalation_decision") == "auto_resolve":
         return "resolved", result.get("response_text", ""), "Auto-resolved"
     if result.get("response_ran"):
@@ -486,6 +482,9 @@ def run_with_steps(call):
         status.update(label=f"Waiting for the customer · {elapsed:.1f}s", state="complete", expanded=False)
         return result, elapsed, None
 
+    if result.get("response_mode") == "greeting":
+        status.update(label=f"Done in {elapsed:.1f}s", state="complete", expanded=False)
+        return result, elapsed, None
     steps = [
         ("triage_ran", "🏷️ **Triage** — category, priority, complexity, team"),
         ("retrieval_ran", "📚 **Retrieval** — searching FAQs and past resolutions"),
@@ -539,7 +538,7 @@ def handle_prompt(prompt, product_name, product_segment, chat_box, panel_box):
         ticket_id = st.session_state.current_ticket_id
         call = lambda: api_resume_ticket(thread_id, prompt)
     else:
-        ticket_id = f"TICKET-{uuid.uuid4().hex[:8]}"  # placeholder, used only if the call fails
+        ticket_id = None  
         call = lambda: api_start_ticket(
             prompt,
             None if product_name == "(none)" else product_name,
@@ -564,6 +563,16 @@ def handle_prompt(prompt, product_name, product_segment, chat_box, panel_box):
         })
         st.rerun()
     ticket_id = result.get("ticket_id") or ticket_id
+    if not ticket_id:
+        # The API always returns the ID it created (main.py setdefault). Don't carry on
+        # with a made-up one: log lookups and reviews would all miss.
+        st.session_state.messages.append({
+            "role": "assistant", "kind": "error", "ticket_id": None, "ts": now(),
+            "content": "⚠️ The API response had no ticket_id, so this ticket can't be tracked. "
+                       "Check that src/api/main.py returns it.",
+            "status": "Error",
+        })
+        st.rerun()
     kind, content, status_label = interpret(result)
     st.session_state.messages.append({
         "role": "assistant", "kind": kind, "content": content, "status": status_label,
